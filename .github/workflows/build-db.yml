@@ -33,7 +33,7 @@ jobs:
         with: { python-version: "3.12" }
       - run: pip install osmium
       - name: Download extract
-        run: curl -fL --retry 5 --retry-delay 10 -o region.osm.pbf "${{ matrix.region.url }}"
+        run: curl -fL --retry 5 --retry-connrefused --retry-delay 10 --connect-timeout 30 -o region.osm.pbf "${{ matrix.region.url }}"
       - name: Import
         run: python import_osm.py region.osm.pbf ${{ matrix.region.name }}.sqlite --country ${{ matrix.region.country }}
       - uses: actions/upload-artifact@v4
