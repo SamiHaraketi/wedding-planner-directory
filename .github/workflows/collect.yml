@@ -26,7 +26,8 @@ jobs:
         env:
           EVENT: ${{ github.event_name }}
         run: |
-          day=$(( $(date -u +%s) / 86400 ))
+          created_at=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .created_at)
+          day=$(( $(date -u -d "$created_at" +%s) / 86400 ))
           if [[ "$EVENT" == workflow_dispatch ]] || (( day % 3 == 0 )); then
             echo "run=true" >> "$GITHUB_OUTPUT"
           fi
